@@ -40,6 +40,14 @@
   min-height: 60vh;
   cursor: pointer;
 }
+.splashWrap.leaving {
+  /* Out of the layout (but still where it was) so the home page can rise into place beneath it. */
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  cursor: default;
+}
 .skip {
   border: 1px solid var(--line);
   border-radius: 999px;
