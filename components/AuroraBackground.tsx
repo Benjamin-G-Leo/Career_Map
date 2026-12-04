@@ -14,13 +14,13 @@ export function AuroraBackground({ reached }: { reached: number }) {
         <div className={`${u.blob} ${u.magenta}`} />
       </div>
       <div className={`${u.shift} ${u.b}`}>
-        <div className={`${u.blob} ${u.indigo}`} />
+        <div className={`${u.blob} ${u.rose}`} />
       </div>
       <div className={`${u.shift} ${u.c}`}>
-        <div className={`${u.blob} ${u.teal}`} />
+        <div className={`${u.blob} ${u.deep}`} />
       </div>
       <div className={`${u.shift} ${u.d}`}>
-        <div className={`${u.blob} ${u.violet}`} />
+        <div className={`${u.blob} ${u.fuchsia}`} />
       </div>
     </div>
   );

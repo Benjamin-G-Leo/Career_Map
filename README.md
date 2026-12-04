@@ -25,10 +25,10 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 
 ## Look and feel
 
-- **Indigo and magenta theme** that follows your system's light or dark setting, with a toggle to override it. Selected options, buttons and the progress route glow magenta.
-- **Drifting aurora background:** slow glows of indigo, magenta and teal, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step.
+- **Black and pink theme** that follows your system's light or dark setting, with a toggle to override it. Dark mode is near-black with a faint plum cast; selected options, buttons and the progress route glow magenta, with indigo kept as a small accent.
+- **Drifting aurora background:** slow glows of magenta, rose and fuchsia over deep black, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step. In light mode the black becomes a blush pink.
 - **Spinning compass loader** while the model works: a needle spins up and settles while career nodes light up around a dial.
-- **Mountains-and-stars artwork** in two places. It plays as a **5 second intro** the first time the site opens in a browser tab: on a computer it stretches to fill the whole window, on a phone it is centred. Skip it with the button, a click, or Enter, Space or Escape. Reloading or returning in the same tab goes straight in; open a new tab to see it again. It also fills the screen behind the compass on the loading screen. It is magenta in dark mode and deep plum in light mode, and the image is an alpha mask in `public/mountains.png`, tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
+- **Mountains-and-stars intro** the first time the site opens in a browser tab, lasting 5 seconds: a few thousand stars scatter across the screen, sweep in along curved paths and assemble into the artwork (sampled from the image itself), while the solid image fades up crisp and clear underneath. On a computer it fills the whole window; on a phone it is centred. Skip it with the button, a click, or Enter, Space or Escape. Reloading or returning in the same tab goes straight in; open a new tab to see it again. With reduced-motion settings the stars are skipped and the artwork is simply shown. The same artwork fills the screen behind the compass on the loading screen. It is magenta in dark mode and deep plum in light mode; the image is a high-resolution alpha mask (`public/mountains.png`, 1464×1248) tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
 - **Type:** Bricolage Grotesque for headings and Instrument Sans for body text, self-hosted through `next/font`.
 
 ## How it works
@@ -91,10 +91,10 @@ npx tsc --noEmit  # typecheck
 | `app/globals.css` | Theme tokens for light and dark mode (colours, aurora strength, artwork colour) |
 | `app/layout.tsx` | Fonts and page metadata |
 | `next.config.ts` | Security headers and the Content-Security-Policy (production only) |
-| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and splash), `ThemeToggle`, shared `ui.module.css` |
+| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and intro splash), `IntroStars` (the converging-stars canvas), `ThemeToggle`, shared `ui.module.css` |
 | `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
-| `public/mountains.png` | The mountains-and-stars artwork as a transparent mask (the colour comes from the theme) |
+| `public/mountains.png` | The mountains-and-stars artwork as a high-resolution transparent mask (the colour comes from the theme) |
 | `graphify-out/` | Generated knowledge graph of this codebase (see below) |
 
 ## Costs and limits

@@ -21,9 +21,9 @@
   will-change: transform;
 }
 .magenta { background: radial-gradient(circle at center, var(--magenta) 0%, transparent 66%); animation: driftA 34s ease-in-out infinite alternate; }
-.indigo  { background: radial-gradient(circle at center, var(--accent) 0%, transparent 66%);  animation: driftB 41s ease-in-out infinite alternate; }
-.teal    { background: radial-gradient(circle at center, var(--aurora-teal) 0%, transparent 66%); animation: driftC 47s ease-in-out infinite alternate; }
-.violet  { background: radial-gradient(circle at center, var(--aurora-violet) 0%, transparent 66%); animation: driftD 38s ease-in-out infinite alternate; }
+.rose    { background: radial-gradient(circle at center, var(--aurora-rose) 0%, transparent 66%);  animation: driftB 41s ease-in-out infinite alternate; }
+.deep    { opacity: var(--aurora-deep-strength); background: radial-gradient(circle at center, var(--aurora-deep) 0%, transparent 66%); animation: driftC 47s ease-in-out infinite alternate; }
+.fuchsia { background: radial-gradient(circle at center, var(--aurora-fuchsia) 0%, transparent 66%); animation: driftD 38s ease-in-out infinite alternate; }
 
 .a { right: -16vmax; top: -20vmax; width: 70vmax; height: 70vmax; --dx: -14vw; --dy: 8vh; }
 .b { left: -22vmax; bottom: -24vmax; width: 78vmax; height: 78vmax; --dx: 12vw; --dy: -10vh; }
@@ -44,8 +44,8 @@
     95deg,
     transparent 0%,
     color-mix(in srgb, var(--magenta) 70%, transparent) 26%,
-    color-mix(in srgb, var(--accent) 65%, transparent) 54%,
-    color-mix(in srgb, var(--aurora-teal) 60%, transparent) 78%,
+    color-mix(in srgb, var(--aurora-rose) 65%, transparent) 54%,
+    color-mix(in srgb, var(--aurora-deep) 70%, transparent) 78%,
     transparent 100%
   );
   filter: blur(48px);
