@@ -69,35 +69,39 @@ function ChoiceInput({ field, value, onChange }: { field: Field; value: string; 
   const isCustomValue = value !== "" && !options.includes(value);
   const [otherOn, setOtherOn] = useState(isCustomValue);
   const other = otherOn || isCustomValue;
+  // Long lists read better as compact pills than as one row per option.
+  const compact = options.length > 12;
+  const cls = compact ? u.chip : u.choice;
+  const tick = compact ? null : <span className={u.tick} aria-hidden="true" />;
 
   return (
     <div className={u.stack}>
-      <div className={u.choices}>
+      <div className={compact ? u.chips : u.choices} role="group" aria-label={field.label}>
         {options.map((o) => (
           <button
             key={o}
             type="button"
-            className={u.choice}
+            className={cls}
             aria-pressed={!other && value === o}
             onClick={() => {
               setOtherOn(false);
               onChange(o);
             }}
           >
-            <span className={u.tick} aria-hidden="true" />
+            {tick}
             {o}
           </button>
         ))}
         <button
           type="button"
-          className={u.choice}
+          className={cls}
           aria-pressed={other}
           onClick={() => {
             setOtherOn(true);
             if (!isCustomValue) onChange("");
           }}
         >
-          <span className={u.tick} aria-hidden="true" />
+          {tick}
           Something else
         </button>
       </div>
