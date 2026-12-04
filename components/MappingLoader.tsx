@@ -1,4 +1,5 @@
 import u from "./ui.module.css";
+import { MountainArt } from "./MountainArt";
 
 const C = 180; // centre of the 360x360 drawing
 const RING = 128;
@@ -32,6 +33,7 @@ const LETTERS = [
 export function MappingLoader() {
   return (
     <div className={u.mapWrap} role="status" aria-live="polite">
+      <div className={u.mapMain}>
       <svg className={u.mapSvg} viewBox="0 0 360 360" aria-hidden="true">
         {NODES.map((n, i) => (
           <line
@@ -80,6 +82,8 @@ export function MappingLoader() {
         </text>
       </svg>
       <p className={u.mapText}>Mapping careers around you…</p>
+      </div>
+      <MountainArt />
     </div>
   );
 }

@@ -1,0 +1,65 @@
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The outer wrapper moves a little with your progress; the inner element drifts on its own. */
+.shift {
+  position: absolute;
+  translate: calc(var(--p, 0) * var(--dx, 0vw)) calc(var(--p, 0) * var(--dy, 0vh));
+  transition: translate 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blob {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: var(--aurora-strength);
+  will-change: transform;
+}
+.magenta { background: radial-gradient(circle at center, var(--magenta) 0%, transparent 66%); animation: driftA 34s ease-in-out infinite alternate; }
+.indigo  { background: radial-gradient(circle at center, var(--accent) 0%, transparent 66%);  animation: driftB 41s ease-in-out infinite alternate; }
+.teal    { background: radial-gradient(circle at center, var(--aurora-teal) 0%, transparent 66%); animation: driftC 47s ease-in-out infinite alternate; }
+.violet  { background: radial-gradient(circle at center, var(--aurora-violet) 0%, transparent 66%); animation: driftD 38s ease-in-out infinite alternate; }
+
+.a { right: -16vmax; top: -20vmax; width: 70vmax; height: 70vmax; --dx: -14vw; --dy: 8vh; }
+.b { left: -22vmax; bottom: -24vmax; width: 78vmax; height: 78vmax; --dx: 12vw; --dy: -10vh; }
+.c { right: 4vw; bottom: -34vmax; width: 58vmax; height: 58vmax; --dx: -10vw; --dy: -6vh; }
+.d { left: 22vw; top: -28vmax; width: 52vmax; height: 52vmax; --dx: 8vw; --dy: 6vh; }
+
+@keyframes driftA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-9vw, 10vh, 0) scale(1.18); } }
+@keyframes driftB { from { transform: translate3d(0, 0, 0) scale(1.08); } to { transform: translate3d(10vw, -9vh, 0) scale(0.92); } }
+@keyframes driftC { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(-12vw, -7vh, 0) scale(1.15); } }
+@keyframes driftD { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vw, 8vh, 0) scale(1.12); } }
+
+/* A soft ribbon of light gives the glows an aurora "curtain" shape. */
+.ribbonShift { left: -20vw; top: 34vh; width: 140vw; height: 28vh; --dx: 0vw; --dy: -16vh; }
+.ribbon {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    95deg,
+    transparent 0%,
+    color-mix(in srgb, var(--magenta) 70%, transparent) 26%,
+    color-mix(in srgb, var(--accent) 65%, transparent) 54%,
+    color-mix(in srgb, var(--aurora-teal) 60%, transparent) 78%,
+    transparent 100%
+  );
+  filter: blur(48px);
+  opacity: calc(var(--aurora-strength) * 0.9);
+  transform: rotate(-8deg);
+  will-change: transform;
+  animation: sway 24s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: translate3d(-5vw, 0, 0) rotate(-9deg) scaleY(0.8); }
+  to { transform: translate3d(5vw, 3vh, 0) rotate(-3deg) scaleY(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .ribbon { animation: none; }
+  .shift { transition: none; }
+}

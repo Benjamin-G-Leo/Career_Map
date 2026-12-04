@@ -21,7 +21,8 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 - **Your own words everywhere:** every list takes custom entries ("Add your own", or "Something else" for education), so you are never limited to the options shown.
 - **Visual results:** career cards with an outlook badge (growing, steady, declining), a salary range bar with your target marked, and expandable next steps and sources.
 - **Spinning compass** loader while the model works: a needle spins up and settles while career nodes light up around a dial.
-- **Glowing map route background:** a dotted trail winds across the page behind frosted-glass cards. Each step you reach lights up its waypoint and the stretch of trail leading to it, and a pin drops at the end when your results arrive. Phones get their own portrait route, and reduced-motion settings skip the animation.
+- **Drifting aurora background:** slow glows of indigo, magenta and teal, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step. Reduced-motion settings keep it still.
+- **Mountains-and-stars artwork** on the loading screen (and as a splash if the home page takes a moment to load): magenta in dark mode, deep plum in light mode. The image is an alpha mask in `public/mountains.png`, tinted by the theme.
 - **Indigo and magenta theme** with a light/dark toggle.
 - **Optional web search:** off by default (see [Costs and limits](#costs-and-limits)).
 - **Friendly errors:** clear messages for rate limits (HTTP 429), bad keys and malformed model output (one automatic retry).
@@ -81,9 +82,10 @@ npx tsc --noEmit  # typecheck
 | Path | Purpose |
 | --- | --- |
 | `app/page.tsx` | App state and phases: connect, wizard, loading, results |
-| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `RouteBackground` (glowing map route), `ThemeToggle`, shared `ui.module.css` |
+| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and splash), `ThemeToggle`, shared `ui.module.css` |
 | `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
+| `public/mountains.png` | The mountains-and-stars artwork as a transparent mask (the colour comes from the theme) |
 | `graphify-out/` | Generated knowledge graph of this codebase (see below) |
 
 ## Costs and limits

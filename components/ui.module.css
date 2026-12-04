@@ -38,7 +38,7 @@
 .stop.done::after { border-top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--magenta)); }
 .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; cursor: default; transition: all 250ms ease; padding: 0; position: relative; z-index: 1; }
 .done .dot { background: linear-gradient(135deg, var(--accent), var(--magenta)); border-color: transparent; color: var(--accent-ink); cursor: pointer; }
-.now .dot { border-color: var(--accent); color: var(--ink); background: var(--hi); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hi) 35%, transparent), 0 0 22px 2px color-mix(in srgb, var(--magenta) 55%, transparent); }
+.now .dot { border-color: var(--accent); color: var(--hi-ink); background: var(--hi); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hi) 35%, transparent), 0 0 22px 2px color-mix(in srgb, var(--magenta) 55%, transparent); }
 .stopName { font-size: 0.82rem; color: var(--muted); }
 .now .stopName { color: var(--ink); font-weight: 600; }
 
@@ -89,6 +89,10 @@
 
 /* ---------- mapping loader: a spinning compass ---------- */
 .mapWrap { display: grid; justify-items: center; gap: 8px; padding: 24px 0 40px; }
+.mapMain { display: grid; justify-items: center; gap: 8px; }
+@media (min-width: 900px) {
+  .mapWrap { grid-auto-flow: column; align-items: center; justify-content: center; gap: 72px; padding-top: 8px; }
+}
 .mapSvg { width: min(380px, 86vw); height: auto; overflow: visible; }
 .dialFace { fill: var(--surface); opacity: 0.9; }
 .dialRing { fill: none; stroke: var(--line); stroke-width: 2; }
@@ -117,7 +121,7 @@
 .nodeAlt { stroke: var(--magenta); }
 @keyframes ping { 0%, 20% { transform: scale(0.2); opacity: 0; } 40% { transform: scale(1.25); opacity: 1; } 55%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
 .you { fill: var(--hi); stroke: var(--ink); stroke-width: 2; }
-.youText { fill: var(--ink); font-weight: 700; font-size: 13px; text-anchor: middle; }
+.youText { fill: var(--hi-ink); font-weight: 700; font-size: 13px; text-anchor: middle; }
 .mapText { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 1.2rem; }
 
 /* ---------- results ---------- */
