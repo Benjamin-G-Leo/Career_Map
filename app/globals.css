@@ -7,6 +7,7 @@
   --line: #cbd9d4;
   --accent: #3a3fbf;
   --accent-ink: #ffffff;
+  --magenta: #b0208f;
   --hi: #f2c230;
   --good: #1f7a55;
   --warn: #9a5a12;
@@ -23,6 +24,7 @@
     --line: #26403f;
     --accent: #8e94ff;
     --accent-ink: #0d1a1d;
+    --magenta: #ff6ad5;
     --hi: #e3b423;
     --good: #3fae84;
     --warn: #c9892f;
@@ -39,6 +41,7 @@
   --line: #26403f;
   --accent: #8e94ff;
   --accent-ink: #0d1a1d;
+  --magenta: #ff6ad5;
   --hi: #e3b423;
   --good: #3fae84;
   --warn: #c9892f;
@@ -52,6 +55,7 @@ body {
   background-color: var(--bg);
   /* Faint contour lines, like a topographic map. */
   background-image:
+    radial-gradient(ellipse 60% 40% at 88% 0%, color-mix(in srgb, var(--magenta) 14%, transparent), transparent),
     repeating-radial-gradient(circle at 12% -8%, transparent 0 46px, var(--contour) 46px 47px),
     repeating-radial-gradient(circle at 96% 108%, transparent 0 58px, var(--contour) 58px 59px);
   background-attachment: fixed;

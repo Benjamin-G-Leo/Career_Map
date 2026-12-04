@@ -12,9 +12,10 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 
 - **Bring your own key (BYOK):** paste an OpenRouter key; it is used only in your browser.
 - **Free models only:** the model list is filtered to `:free` models with zero prompt and completion pricing, and the request code refuses any other model id.
-- **Five-step guided flow:** interests and workday style (tap-to-select options, with your own entries), pay (slider up to $500,000 plus an amount box up to $10,000,000) and priorities, education (with a "Something else" option), and place. A dotted route shows your progress and lets you go back.
+- **Five-step guided flow:** interests, workday style, priorities, education, skills, places and personal notes (each with 50 tap-to-select options plus your own entries), and pay (slider up to $500,000 plus an amount box up to $10,000,000). A dotted route shows your progress and lets you go back.
 - **Visual results:** career cards with an outlook badge (growing, steady, declining), a salary range bar with your target marked, and expandable next steps and sources.
-- **Mapping animation** while the model works, and a light/dark theme toggle.
+- **Spinning compass** loader while the model works: a needle spins up and settles while career nodes light up around a dial.
+- **Indigo and magenta theme** with a light/dark toggle.
 - **Optional web search:** off by default (see [Costs and limits](#costs-and-limits)).
 - **Friendly errors:** clear messages for rate limits (HTTP 429), bad keys and malformed model output (one automatic retry).
 

@@ -2,14 +2,14 @@
 .shell { width: min(1040px, 92vw); margin: 0 auto; padding: 24px 0 80px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
 .brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
-.brand svg { color: var(--accent); }
+.brand svg { color: var(--magenta); }
 .topActions { display: flex; gap: 8px; }
 .textBtn { white-space: nowrap; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; cursor: pointer; transition: border-color 150ms, transform 150ms; }
 .textBtn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
 /* ---------- buttons ---------- */
-.btn { border: 0; border-radius: 10px; padding: 12px 22px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms; }
-.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px -8px var(--accent); }
+.btn { border: 0; border-radius: 10px; padding: 12px 22px; background: linear-gradient(135deg, var(--accent), var(--magenta)); color: var(--accent-ink); font-weight: 600; cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px -8px var(--magenta); }
 .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btnGhost { border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; background: transparent; color: var(--ink); font-weight: 500; cursor: pointer; transition: border-color 150ms, transform 140ms; }
@@ -35,9 +35,9 @@
 .stop:last-child { flex: none; }
 .stop::after { content: ""; position: absolute; top: 15px; left: 34px; right: 6px; border-top: 2px dashed var(--line); }
 .stop:last-child::after { display: none; }
-.stop.done::after { border-top-style: solid; border-color: var(--accent); }
+.stop.done::after { border-top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--magenta)); }
 .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); color: var(--muted); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; cursor: default; transition: all 250ms ease; padding: 0; position: relative; z-index: 1; }
-.done .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.done .dot { background: linear-gradient(135deg, var(--accent), var(--magenta)); border-color: transparent; color: var(--accent-ink); cursor: pointer; }
 .now .dot { border-color: var(--accent); color: var(--ink); background: var(--hi); box-shadow: 0 0 0 5px color-mix(in srgb, var(--hi) 35%, transparent); }
 .stopName { font-size: 0.82rem; color: var(--muted); }
 .now .stopName { color: var(--ink); font-weight: 600; }
@@ -58,15 +58,15 @@
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: transform 140ms, background 140ms, border-color 140ms; }
 .chip:hover { border-color: var(--accent); transform: translateY(-1px); }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); animation: pop 260ms ease; }
+.chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent), var(--magenta)); border-color: transparent; color: var(--accent-ink); animation: pop 260ms ease; }
 @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
 
 .choices { display: grid; gap: 10px; }
 .choice { text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 14px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: transform 140ms, border-color 140ms, background 140ms; }
 .choice:hover { border-color: var(--accent); transform: translateY(-1px); }
-.choice[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.choice[aria-pressed="true"] { border-color: var(--magenta); background: color-mix(in srgb, var(--magenta) 10%, var(--bg)); }
 .tick { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex: none; transition: all 160ms; }
-.choice[aria-pressed="true"] .tick { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 45%, transparent 50%); }
+.choice[aria-pressed="true"] .tick { border-color: var(--magenta); background: radial-gradient(circle, var(--magenta) 45%, transparent 50%); }
 
 .stack { display: grid; gap: 14px; }
 .addRow { display: flex; gap: 10px; }
@@ -78,7 +78,7 @@
 .moneyInput:disabled { opacity: 0.5; }
 .per { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 .money { font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.02em; margin: 0; }
-.range { width: 100%; accent-color: var(--accent); height: 28px; }
+.range { width: 100%; accent-color: var(--magenta); height: 28px; }
 .flex { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 
 .nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 36px; }
@@ -87,12 +87,34 @@
 .finish select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: min(280px, 100%); min-width: 0; text-overflow: ellipsis; }
 .finish label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--muted); min-width: 0; max-width: 100%; }
 
-/* ---------- mapping loader ---------- */
-.mapWrap { display: grid; justify-items: center; gap: 12px; padding: 40px 0; }
-.mapSvg { width: min(460px, 90vw); height: auto; overflow: visible; }
-.edge { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.28s); opacity: 0.8; }
-@keyframes draw { 0% { stroke-dashoffset: 120; opacity: 0; } 25% { opacity: 0.8; } 45%, 85% { stroke-dashoffset: 0; opacity: 0.8; } 100% { stroke-dashoffset: -120; opacity: 0; } }
-.node { fill: var(--surface); stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.28s); }
+/* ---------- mapping loader: a spinning compass ---------- */
+.mapWrap { display: grid; justify-items: center; gap: 8px; padding: 24px 0 40px; }
+.mapSvg { width: min(380px, 86vw); height: auto; overflow: visible; }
+.dialFace { fill: var(--surface); opacity: 0.9; }
+.dialRing { fill: none; stroke: var(--line); stroke-width: 2; }
+.ticks { transform-origin: 180px 180px; animation: dialDrift 28s linear infinite; }
+.tick { stroke: var(--muted); stroke-width: 1.2; opacity: 0.7; }
+.tickMajor { stroke: var(--accent); stroke-width: 2.4; }
+@keyframes dialDrift { to { transform: rotate(360deg); } }
+.letter { fill: var(--muted); font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: 17px; text-anchor: middle; }
+.letterN { fill: var(--magenta); font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: 20px; text-anchor: middle; }
+.needle { transform-origin: 180px 180px; animation: seek 3.8s cubic-bezier(0.3, 0.1, 0.2, 1) infinite; }
+.needleN { fill: var(--magenta); }
+.needleS { fill: var(--accent); opacity: 0.85; }
+@keyframes seek {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(520deg); }
+  60% { transform: rotate(488deg); }
+  70% { transform: rotate(506deg); }
+  80% { transform: rotate(498deg); }
+  86% { transform: rotate(500deg); }
+  100% { transform: rotate(720deg); }
+}
+.edge { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 190; stroke-dashoffset: 190; animation: draw 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.26s); opacity: 0.75; }
+.edgeAlt { stroke: var(--magenta); }
+@keyframes draw { 0% { stroke-dashoffset: 190; opacity: 0; } 25% { opacity: 0.75; } 45%, 85% { stroke-dashoffset: 0; opacity: 0.75; } 100% { stroke-dashoffset: -190; opacity: 0; } }
+.node { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: ping 3.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.26s); }
+.nodeAlt { stroke: var(--magenta); }
 @keyframes ping { 0%, 20% { transform: scale(0.2); opacity: 0; } 40% { transform: scale(1.25); opacity: 1; } 55%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
 .you { fill: var(--hi); stroke: var(--ink); stroke-width: 2; }
 .youText { fill: var(--ink); font-weight: 700; font-size: 13px; text-anchor: middle; }
@@ -118,7 +140,7 @@
 .payTop { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; }
 .payTop strong { font-weight: 700; }
 .bar { position: relative; height: 10px; border-radius: 999px; background: var(--line); }
-.fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); transform-origin: left; animation: grow 800ms 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--magenta)); transform-origin: left; animation: grow 800ms 300ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .mark { position: absolute; top: -4px; width: 3px; height: 18px; background: var(--ink); border-radius: 2px; }
 .markLabel { font-size: 0.75rem; color: var(--muted); }
@@ -143,5 +165,7 @@
 @media (prefers-reduced-motion: reduce) {
   .slideFwd, .slideBack, .card, .fill, .chip[aria-pressed="true"] { animation: none; }
   .edge, .node { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+  .ticks { animation: none; }
+  .needle { animation: none; transform: rotate(-35deg); }
   .btn, .card, .chip, .choice { transition: none; }
 }
