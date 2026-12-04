@@ -28,7 +28,7 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 - **Indigo and magenta theme** that follows your system's light or dark setting, with a toggle to override it. Selected options, buttons and the progress route glow magenta.
 - **Drifting aurora background:** slow glows of indigo, magenta and teal, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step.
 - **Spinning compass loader** while the model works: a needle spins up and settles while career nodes light up around a dial.
-- **Mountains-and-stars artwork** on the loading screen. On a computer it stretches to fill the whole window behind the compass; on a phone it sits under the compass. It also appears as a splash if the home page takes a moment to load. It is magenta in dark mode and deep plum in light mode. The image is an alpha mask in `public/mountains.png`, tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
+- **Mountains-and-stars artwork** in two places. It plays as a **5 second intro** the first time the site opens in a browser tab: on a computer it stretches to fill the whole window, on a phone it is centred. Skip it with the button, a click, or Enter, Space or Escape. Reloading or returning in the same tab goes straight in; open a new tab to see it again. It also fills the screen behind the compass on the loading screen. It is magenta in dark mode and deep plum in light mode, and the image is an alpha mask in `public/mountains.png`, tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
 - **Type:** Bricolage Grotesque for headings and Instrument Sans for body text, self-hosted through `next/font`.
 
 ## How it works
@@ -38,7 +38,7 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 3. It calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
 4. You answer the five steps and choose a model.
 5. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
-6. The response is validated and rendered as cards. After the answer arrives, the loading screen stays up two seconds longer (`LOADING_EXTRA_MS` in `app/page.tsx`). Errors skip that wait.
+6. The response is validated and rendered as cards. After the answer arrives, the loading screen stays up two seconds longer (`LOADING_EXTRA_MS` in `app/page.tsx`). Errors skip that wait. The intro length is `INTRO_MS` in the same file, and the tab remembers it has played using one `sessionStorage` flag.
 
 There is no backend. All calls go from your browser straight to openrouter.ai, so this app's host never sees your key or your answers.
 

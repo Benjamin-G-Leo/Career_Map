@@ -18,6 +18,10 @@ type Phase = "connect" | "wizard" | "writing" | "results";
 // Extra time the loading screen stays up after the careers arrive (not applied to errors).
 const LOADING_EXTRA_MS = 2000;
 
+// The intro artwork shows for this long the first time the page opens in a tab.
+const INTRO_MS = 5000;
+const INTRO_KEY = "career-map-intro-seen";
+
 export default function Home() {
   const [phase, setPhase] = useState<Phase>("connect");
   const [key, setKey] = useState("");
@@ -30,6 +34,14 @@ export default function Home() {
   const [step, setStep] = useState(0); // the wizard step you're on, which nudges the aurora
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
+  const [intro, setIntro] = useState(true); // the first-visit artwork; true on the server render
+
+  // Ends the intro, and remembers it for this tab. The flag is written here, not at the
+  // start, so reloading mid-intro plays it again.
+  function endIntro() {
+    sessionStorage.setItem(INTRO_KEY, "1");
+    setIntro(false);
+  }
 
   async function connect(k: string) {
     await checkKey(k);
@@ -43,6 +55,10 @@ export default function Home() {
   }
 
   useEffect(() => {
+    // First open in this tab: show the artwork for INTRO_MS. Later loads in the same tab skip it.
+    const seen = sessionStorage.getItem(INTRO_KEY) === "1";
+    const introTimer = window.setTimeout(endIntro, seen ? 0 : INTRO_MS);
+
     const saved = sessionStorage.getItem(KEY);
     (async () => {
       if (saved) {
@@ -61,6 +77,7 @@ export default function Home() {
       }
       setReady(true);
     })();
+    return () => window.clearTimeout(introTimer);
   }, []);
 
   async function find() {
@@ -93,6 +110,9 @@ export default function Home() {
   // works, 6 on the results. The aurora drifts a little further at each stage.
   const reached = phase === "connect" ? 0 : phase === "wizard" ? step + 1 : phase === "writing" ? 5 : 6;
 
+  // The artwork covers the page until both the intro time is up and the saved-key check is done.
+  const showSplash = intro || !ready;
+
   return (
     <>
     <AuroraBackground reached={reached} />
@@ -116,14 +136,14 @@ export default function Home() {
       </header>
 
       <main>
-        {error && (
+        {showSplash && <Splash onSkip={endIntro} />}
+        {!showSplash && error && (
           <p className={s.alert} role="alert">
             {error}
           </p>
         )}
-        {phase === "connect" && !ready && <Splash />}
-        {phase === "connect" && ready && <ConnectScreen onConnect={connect} />}
-        {phase === "wizard" && (
+        {!showSplash && phase === "connect" && <ConnectScreen onConnect={connect} />}
+        {!showSplash && phase === "wizard" && (
           <Wizard
             key={startStep}
             answers={answers}
@@ -138,8 +158,8 @@ export default function Home() {
             onFinish={find}
           />
         )}
-        {phase === "writing" && <MappingLoader />}
-        {phase === "results" && (
+        {!showSplash && phase === "writing" && <MappingLoader />}
+        {!showSplash && phase === "results" && (
           <ResultCards
             careers={careers}
             target={target}
