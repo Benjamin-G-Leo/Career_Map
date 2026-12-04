@@ -48,13 +48,13 @@ export default function Home() {
     <main className={styles.main}>
       <h1>Career Map</h1>
       {!models.length ? (
-        <section>
+        <section key="connect">
           <p>Bring your own OpenRouter key. It stays in this browser tab only and is sent only to openrouter.ai. Only free models are used.</p>
           <input type="password" placeholder="sk-or-..." onChange={(e) => setKey(e.target.value)} />
           <button onClick={() => connect(key)}>Connect</button>
         </section>
       ) : (
-        <section>
+        <section key="profile">
           <textarea placeholder="Your interests (e.g. design, biology, helping people)" value={profile.interests} onChange={set("interests")} />
           <input placeholder="Minimum yearly salary (e.g. $70,000)" value={profile.minSalary} onChange={set("minSalary")} />
           <input placeholder="Education you'd pursue (e.g. 4-year degree)" value={profile.education} onChange={set("education")} />
