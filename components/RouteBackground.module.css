@@ -1,0 +1,63 @@
+.svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.tall { display: none; }
+@media (max-width: 760px) {
+  .wide { display: none; }
+  .tall { display: block; }
+}
+
+/* The unlit trail: a faint dotted path. */
+.dots {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 16;
+  opacity: 0.4;
+}
+
+/* The lit trail draws itself as you reach each step. pathLength=1 makes the dash math unit-free. */
+.lit {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 7px var(--magenta)) drop-shadow(0 0 18px var(--magenta));
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.on { stroke-dashoffset: 0; }
+
+/* Waypoints: faded until reached, so they don't compete with text */
+.stop { opacity: 0.55; transition: opacity 500ms ease; }
+.stopOn { opacity: 1; }
+.halo { fill: none; stroke: var(--line); stroke-width: 2.5; opacity: 0.8; transition: stroke 500ms ease, opacity 500ms ease; }
+.core { fill: var(--surface); stroke: var(--muted); stroke-width: 2.5; transition: fill 500ms ease, stroke 500ms ease; }
+.stopOn .halo { stroke: var(--magenta); opacity: 1; filter: drop-shadow(0 0 8px var(--magenta)); }
+.stopOn .core { fill: var(--magenta); stroke: var(--hi); filter: drop-shadow(0 0 6px var(--magenta)); }
+
+/* Destination pin: outlined until you reach the results, then it drops in. */
+.pin { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0.45; }
+.pin path { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linejoin: round; transition: fill 500ms ease, stroke 500ms ease; }
+.pinDot { fill: var(--muted); transition: fill 500ms ease; }
+.pinOn { opacity: 1; animation: drop 800ms cubic-bezier(0.3, 1.6, 0.5, 1); filter: drop-shadow(0 0 10px var(--magenta)); }
+.pinOn path { fill: var(--magenta); stroke: var(--hi); }
+.pinOn .pinDot { fill: var(--hi); }
+@keyframes drop {
+  0% { transform: translateY(-40px) scale(0.6); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit, .halo, .core, .pin path, .pinDot { transition: none; }
+  .pinOn { animation: none; }
+}

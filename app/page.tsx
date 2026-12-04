@@ -7,6 +7,7 @@ import { Wizard } from "@/components/Wizard";
 import { MappingLoader } from "@/components/MappingLoader";
 import { ResultCards } from "@/components/ResultCards";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { RouteBackground } from "@/components/RouteBackground";
 import u from "@/components/ui.module.css";
 import s from "./page.module.css";
 
@@ -22,6 +23,7 @@ export default function Home() {
   const [answers, setAnswers] = useState<Record<string, string>>({ pay: DEFAULT_PAY });
   const [careers, setCareers] = useState<Career[]>([]);
   const [startStep, setStartStep] = useState(0);
+  const [step, setStep] = useState(0); // the wizard step you're on, for the route background
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
 
@@ -81,7 +83,13 @@ export default function Home() {
 
   const target = answers.pay ? Number(answers.pay) : null;
 
+  // How far along the background route you are: 0 on connect, 1-5 per step, 5 while
+  // the model works, 6 (pin dropped) on the results.
+  const reached = phase === "connect" ? 0 : phase === "wizard" ? step + 1 : phase === "writing" ? 5 : 6;
+
   return (
+    <>
+    <RouteBackground reached={reached} />
     <div className={u.shell}>
       <header className={u.top}>
         <div className={u.brand}>
@@ -119,6 +127,7 @@ export default function Home() {
             web={web}
             setWeb={setWeb}
             initialStep={startStep}
+            onStepChange={setStep}
             onFinish={find}
           />
         )}
@@ -129,16 +138,19 @@ export default function Home() {
             target={target}
             onEdit={() => {
               setStartStep(STEPS.length - 1);
+              setStep(STEPS.length - 1);
               setPhase("wizard");
             }}
             onRestart={() => {
               setAnswers({ pay: DEFAULT_PAY });
               setStartStep(0);
+              setStep(0);
               setPhase("wizard");
             }}
           />
         )}
       </main>
     </div>
+    </>
   );
 }
