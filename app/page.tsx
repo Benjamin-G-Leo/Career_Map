@@ -19,8 +19,7 @@ type Phase = "connect" | "wizard" | "writing" | "results";
 // Extra time the loading screen stays up after the careers arrive (not applied to errors).
 const LOADING_EXTRA_MS = 2000;
 
-// The intro artwork plays for INTRO_MS (see lib/intro.ts) the first time the page opens in a tab.
-const INTRO_KEY = "career-map-intro-seen";
+// The intro artwork plays for INTRO_MS (see lib/intro.ts) every time the page loads, refreshes included.
 
 export default function Home() {
   const [phase, setPhase] = useState<Phase>("connect");
@@ -36,10 +35,8 @@ export default function Home() {
   const [ready, setReady] = useState(false);
   const [intro, setIntro] = useState(true); // the first-visit artwork; true on the server render
 
-  // Ends the intro, and remembers it for this tab. The flag is written here, not at the
-  // start, so reloading mid-intro plays it again.
+  // Ends the intro (the timer below, the Skip button, a click, or Enter, Space or Escape).
   function endIntro() {
-    sessionStorage.setItem(INTRO_KEY, "1");
     setIntro(false);
   }
 
@@ -55,9 +52,8 @@ export default function Home() {
   }
 
   useEffect(() => {
-    // First open in this tab: show the artwork for INTRO_MS. Later loads in the same tab skip it.
-    const seen = sessionStorage.getItem(INTRO_KEY) === "1";
-    const introTimer = window.setTimeout(endIntro, seen ? 0 : INTRO_MS);
+    // Every load, including a refresh, plays the intro for INTRO_MS (the user can skip it).
+    const introTimer = window.setTimeout(endIntro, INTRO_MS);
 
     const saved = sessionStorage.getItem(KEY);
     (async () => {
