@@ -12,7 +12,13 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 
 - **Bring your own key (BYOK):** paste an OpenRouter key; it is used only in your browser.
 - **Free models only:** the model list is filtered to `:free` models with zero prompt and completion pricing, and the request code refuses any other model id.
-- **Five-step guided flow:** interests, workday style, priorities, education, skills, places and personal notes (each with 50 tap-to-select options plus your own entries), and pay (slider up to $500,000 plus an amount box up to $10,000,000). A dotted route shows your progress and lets you go back.
+- **Five-step guided flow** with a dotted route that shows your progress and lets you go back:
+  1. **Interests:** 50 options, plus an optional free-text box.
+  2. **Workday:** 50 options for what a good workday looks like.
+  3. **Pay:** a salary slider up to $500,000 plus an amount box up to $10,000,000 (or "flexible"), and 50 "what else matters" options.
+  4. **Learning:** 50 education paths and 50 skills.
+  5. **Place and notes:** 50 places and 50 personal notes, then the model picker.
+- **Your own words everywhere:** every list takes custom entries ("Add your own", or "Something else" for education), so you are never limited to the options shown.
 - **Visual results:** career cards with an outlook badge (growing, steady, declining), a salary range bar with your target marked, and expandable next steps and sources.
 - **Spinning compass** loader while the model works: a needle spins up and settles while career nodes light up around a dial.
 - **Indigo and magenta theme** with a light/dark toggle.
@@ -23,7 +29,7 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 
 1. You paste your OpenRouter key. It is held in `sessionStorage`, so it disappears when the tab closes.
 2. The browser calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
-3. You fill in your profile and choose a model.
+3. You answer the five steps and choose a model.
 4. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
 5. The response is parsed and rendered as cards.
 
@@ -40,7 +46,7 @@ Under the hood (`lib/openrouter.ts`):
 - `listFreeModels()` fetches the model list and keeps only ids ending in `:free` with zero pricing.
 - `recommend()` refuses any non-`:free` model, sends the profile prompt, extracts the JSON array from the reply, and retries once if the output is malformed. It does not retry rate-limit or auth errors.
 - A 429 response becomes a clear message about the free-tier limits.
-- `app/page.tsx` holds the UI state: key entry, profile form, model picker, loading and error states, and result cards.
+- `app/page.tsx` holds the app state and moves between phases: connect, wizard, loading and results. The components render each phase.
 
 ## Tech stack
 
@@ -59,7 +65,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000, paste a key from https://openrouter.ai/keys and fill in the form.
+Open http://localhost:3000, paste a key from https://openrouter.ai/keys and work through the five steps.
 
 Other scripts:
 
@@ -75,7 +81,7 @@ npx tsc --noEmit  # typecheck
 | --- | --- |
 | `app/page.tsx` | App state and phases: connect, wizard, loading, results |
 | `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader`, `ResultCards`, `ThemeToggle`, shared `ui.module.css` |
-| `lib/questions.ts` | The five steps, their questions, and how answers become the model prompt |
+| `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
 | `graphify-out/` | Generated knowledge graph of this codebase (see below) |
 
@@ -99,7 +105,8 @@ npx tsc --noEmit  # typecheck
 
 - Results are AI-generated estimates, **not verified salary or labour-market data**. Without web search the model answers from its own knowledge, which may be out of date.
 - Free models vary a lot in quality; small ones may return weaker or malformed answers.
-- Results are not saved; refreshing the page clears them.
+- Results and answers are not saved; refreshing the page clears them.
+- The 50-option lists are English-only and worded for a general audience, so they are a starting point rather than a complete taxonomy of careers.
 
 ## Deployment
 
