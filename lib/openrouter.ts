@@ -18,6 +18,31 @@ export type Career = {
   sources: string[];
 };
 
+const MAX_CAREERS = 8;
+
+const str = (v: unknown): string =>
+  typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
+const strList = (v: unknown): string[] =>
+  Array.isArray(v) ? v.map(str).filter(Boolean).slice(0, 10) : [];
+
+/** Model output is untrusted: keep only well-formed careers with plain-string fields. */
+function normalize(raw: unknown): Career[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((x): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x))
+    .map((x) => ({
+      title: str(x.title),
+      why: str(x.why),
+      salaryRange: str(x.salaryRange) || "Not available",
+      education: str(x.education) || "Not specified",
+      outlook: str(x.outlook),
+      nextSteps: strList(x.nextSteps),
+      sources: strList(x.sources).filter((u) => /^https?:\/\//i.test(u)),
+    }))
+    .filter((c) => c.title)
+    .slice(0, MAX_CAREERS);
+}
+
 type ORModel = {
   id: string;
   name: string;
@@ -28,6 +53,17 @@ const isFree = (m: ORModel) =>
   m.id.endsWith(":free") &&
   Number(m.pricing?.prompt ?? "1") === 0 &&
   Number(m.pricing?.completion ?? "1") === 0;
+
+export async function checkKey(key: string) {
+  // Free endpoint that validates the key without spending credits.
+  const r = await fetch(`${BASE}/auth/key`, {
+    headers: { Authorization: `Bearer ${key}` },
+  });
+  if (r.status === 401 || r.status === 403) {
+    throw new Error("OpenRouter rejected this key. Check it and try again.");
+  }
+  if (!r.ok) throw new Error(`Could not verify the key (${r.status}).`);
+}
 
 export async function listFreeModels(key: string) {
   const r = await fetch(`${BASE}/models`, {
@@ -84,7 +120,9 @@ Reply with ONLY a JSON array (no markdown). Each item:
   const text: string = (await r.json()).choices?.[0]?.message?.content ?? "";
   const match = text.match(/\[[\s\S]*\]/);
   if (!match) throw new Error("The model didn't return usable results. Try another model.");
-  return JSON.parse(match[0]) as Career[];
+  const careers = normalize(JSON.parse(match[0]));
+  if (!careers.length) throw new Error("The model didn't return usable results. Try another model.");
+  return careers;
 }
 
 export async function recommend(
