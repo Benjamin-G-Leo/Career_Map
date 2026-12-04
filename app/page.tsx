@@ -9,6 +9,7 @@ import { ResultCards } from "@/components/ResultCards";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AuroraBackground } from "@/components/AuroraBackground";
 import { Splash } from "@/components/MountainArt";
+import { INTRO_MS } from "@/lib/intro";
 import u from "@/components/ui.module.css";
 import s from "./page.module.css";
 
@@ -18,8 +19,7 @@ type Phase = "connect" | "wizard" | "writing" | "results";
 // Extra time the loading screen stays up after the careers arrive (not applied to errors).
 const LOADING_EXTRA_MS = 2000;
 
-// The intro artwork shows for this long the first time the page opens in a tab.
-const INTRO_MS = 5000;
+// The intro artwork plays for INTRO_MS (see lib/intro.ts) the first time the page opens in a tab.
 const INTRO_KEY = "career-map-intro-seen";
 
 export default function Home() {

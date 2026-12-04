@@ -14,11 +14,11 @@
 
 /* First-visit intro. The stars (IntroStars canvas) converge first; the solid artwork stays
    invisible until about half way, then fades up as the last stars arrive. It is fully
-   clear by 4.2s and holds until the intro ends at 5s. Because it starts invisible, a fast
+   clear by 84% of the intro and holds until the intro ends (length: lib/intro.ts). Because it starts invisible, a fast
    repeat visit never flashes it. */
 .splash {
   width: min(380px, 80vw);
-  animation: introArt 5s ease-out both;
+  animation: introArt var(--intro-ms, 7500ms) ease-out both;
 }
 @keyframes introArt {
   0%, 52% { opacity: 0; }

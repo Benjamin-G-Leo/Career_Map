@@ -1,7 +1,9 @@
 "use client";
 import { useEffect } from "react";
 import u from "./MountainArt.module.css";
+import type { CSSProperties } from "react";
 import { IntroStars } from "./IntroStars";
+import { INTRO_MS } from "@/lib/intro";
 
 const LABEL =
   "Mountains under three stars. To the stars who listen, and the dreams that are answered.";
@@ -17,6 +19,7 @@ export function MountainArt({ variant = "loader" }: { variant?: "loader" | "spla
       role="img"
       aria-label={LABEL}
       data-intro-art={variant === "splash" ? "" : undefined}
+      style={variant === "splash" ? ({ "--intro-ms": `${INTRO_MS}ms` } as CSSProperties) : undefined}
       className={`${u.art} ${variant === "splash" ? u.splash : u.loader}`}
     />
   );
