@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Career, checkKey, listFreeModels, recommend } from "@/lib/openrouter";
 import { DEFAULT_PAY, STEPS, buildProfile } from "@/lib/questions";
 import { ConnectScreen } from "@/components/ConnectScreen";
@@ -113,6 +113,16 @@ export default function Home() {
   // The artwork covers the page until both the intro time is up and the saved-key check is done.
   const showSplash = intro || !ready;
 
+  // When the splash ends, keep it mounted for LEAVE_MS so it can dissolve while the page rises in.
+  // (State is updated during render, React's supported way to react to a value changing.)
+  const [wasSplash, setWasSplash] = useState(showSplash);
+  const [leaving, setLeaving] = useState(false);
+  if (wasSplash !== showSplash) {
+    setWasSplash(showSplash);
+    setLeaving(!showSplash);
+  }
+  const finishLeaving = useCallback(() => setLeaving(false), []);
+
   return (
     <>
     <AuroraBackground reached={reached} />
@@ -136,14 +146,15 @@ export default function Home() {
       </header>
 
       <main>
-        {showSplash && <Splash onSkip={endIntro} />}
-        {!showSplash && error && (
+        {(showSplash || leaving) && <Splash onSkip={endIntro} leaving={leaving && !showSplash} onGone={finishLeaving} />}
+        {!showSplash && <div className={s.enter}>
+        {error && (
           <p className={s.alert} role="alert">
             {error}
           </p>
         )}
-        {!showSplash && phase === "connect" && <ConnectScreen onConnect={connect} />}
-        {!showSplash && phase === "wizard" && (
+        {phase === "connect" && <ConnectScreen onConnect={connect} />}
+        {phase === "wizard" && (
           <Wizard
             key={startStep}
             answers={answers}
@@ -158,8 +169,8 @@ export default function Home() {
             onFinish={find}
           />
         )}
-        {!showSplash && phase === "writing" && <MappingLoader />}
-        {!showSplash && phase === "results" && (
+        {phase === "writing" && <MappingLoader />}
+        {phase === "results" && (
           <ResultCards
             careers={careers}
             target={target}
@@ -176,6 +187,7 @@ export default function Home() {
             }}
           />
         )}
+        </div>}
       </main>
     </div>
     </>
