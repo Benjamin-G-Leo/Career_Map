@@ -28,7 +28,7 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 - **Black and pink theme** that follows your system's light or dark setting, with a toggle to override it. Dark mode is near-black with a faint plum cast; selected options, buttons and the progress route glow magenta, with indigo kept as a small accent.
 - **Drifting aurora background:** slow glows of magenta, rose and fuchsia over deep black, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step. In light mode the black becomes a blush pink.
 - **Spinning compass loader** while the model works: a needle spins up and settles while career nodes light up around a dial.
-- **Mountains-and-stars intro** the first time the site opens in a browser tab, lasting 5 seconds: a few thousand stars scatter across the screen, sweep in along curved paths and assemble into the artwork (sampled from the image itself), while the solid image fades up crisp and clear underneath. On a computer it fills the whole window; on a phone it is centred. Skip it with the button, a click, or Enter, Space or Escape. Reloading or returning in the same tab goes straight in; open a new tab to see it again. With reduced-motion settings the stars are skipped and the artwork is simply shown. The same artwork fills the screen behind the compass on the loading screen. It is magenta in dark mode and deep plum in light mode; the image is a high-resolution alpha mask (`public/mountains.png`, 1464×1248) tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
+- **Mountains-and-stars intro** the first time the site opens in a browser tab, lasting 7.5 seconds: a few thousand stars scatter across the screen, sweep in along curved paths and assemble into the artwork (sampled from the image itself), while the solid image fades up crisp and clear underneath. On a computer it fills the whole window; on a phone it is centred. Skip it with the button, a click, or Enter, Space or Escape. Reloading or returning in the same tab goes straight in; open a new tab to see it again. With reduced-motion settings the stars are skipped and the artwork is simply shown. The same artwork fills the screen behind the compass on the loading screen. It is magenta in dark mode and deep plum in light mode; the image is a high-resolution alpha mask (`public/mountains.png`, 1464×1248) tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
 - **Type:** Bricolage Grotesque for headings and Instrument Sans for body text, self-hosted through `next/font`.
 
 ## How it works
@@ -38,7 +38,7 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 3. It calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
 4. You answer the five steps and choose a model.
 5. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
-6. The response is validated and rendered as cards. After the answer arrives, the loading screen stays up two seconds longer (`LOADING_EXTRA_MS` in `app/page.tsx`). Errors skip that wait. The intro length is `INTRO_MS` in the same file, and the tab remembers it has played using one `sessionStorage` flag.
+6. The response is validated and rendered as cards. After the answer arrives, the loading screen stays up two seconds longer (`LOADING_EXTRA_MS` in `app/page.tsx`). Errors skip that wait. The intro length is `INTRO_MS` in `lib/intro.ts`; the page timer, the converging stars and the artwork reveal all follow it, so changing that one number retimes the whole sequence. The tab remembers it has played using one `sessionStorage` flag.
 
 There is no backend. All calls go from your browser straight to openrouter.ai, so this app's host never sees your key or your answers.
 
@@ -93,6 +93,7 @@ npx tsc --noEmit  # typecheck
 | `next.config.ts` | Security headers and the Content-Security-Policy (production only) |
 | `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and intro splash), `IntroStars` (the converging-stars canvas), `ThemeToggle`, shared `ui.module.css` |
 | `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
+| `lib/intro.ts` | The length of the opening animation (one number that drives the whole sequence) |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
 | `public/mountains.png` | The mountains-and-stars artwork as a high-resolution transparent mask (the colour comes from the theme) |
 | `graphify-out/` | Generated knowledge graph of this codebase (see below) |

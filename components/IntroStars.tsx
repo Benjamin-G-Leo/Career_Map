@@ -1,18 +1,19 @@
 "use client";
 import { useEffect, useRef } from "react";
 import u from "./MountainArt.module.css";
+import { INTRO_SCALE as K } from "@/lib/intro";
 
 /**
  * Opening animation: a few thousand stars start scattered across the screen, then
  * sweep in along curved paths and settle into the shape of the artwork. The solid
  * artwork fades up underneath as they arrive (that part is CSS, see `.splash`), and the
- * stars fade out. Everything is done by 4.7s so it fits inside the 5 second intro.
+ * stars fade out. Every time below is written for a 5 second sequence and multiplied by K
+ * (lib/intro.ts), so it always finishes just inside the intro, whatever length it is set to.
  */
 
-const FADE_IN_END = 0.45; // seconds: scattered stars fade in
-const ARRIVE_BY = 4.1; // seconds: the last star has settled
-const FADE_OUT_START = 3.6; // seconds: stars begin to dissolve as the solid art takes over
-const FADE_OUT_END = 4.7;
+const FADE_IN_END = 0.45 * K; // seconds: scattered stars fade in
+const FADE_OUT_START = 3.6 * K; // seconds: stars begin to dissolve as the solid art takes over
+const FADE_OUT_END = 4.7 * K;
 
 type Star = {
   sx: number; sy: number; // start
@@ -94,8 +95,8 @@ export function IntroStars() {
         const big = i < 70;
         stars.push({
           sx, sy, tx, ty,
-          delay: 0.25 + Math.random() * 1.45,
-          dur: 1.9 + Math.random() * 0.75,
+          delay: (0.25 + Math.random() * 1.45) * K,
+          dur: (1.9 + Math.random() * 0.75) * K,
           swirl: (Math.random() - 0.5) * 0.7,
           size: big ? 5 + Math.random() * 5 : 0.9 + Math.random() * 1.6,
           bright: Math.random(),
@@ -122,7 +123,7 @@ export function IntroStars() {
             const bow = s.swirl * Math.sin(Math.PI * e);
             const x = s.sx + dx * e - dy * bow;
             const y = s.sy + dy * e + dx * bow;
-            const twinkle = 0.65 + 0.35 * Math.sin(t * 5 + s.twinkle);
+            const twinkle = 0.65 + 0.35 * Math.sin((t / K) * 5 + s.twinkle);
             const flying = p > 0 && p < 1 ? 1 : 0.85;
             const a = intro * outro * twinkle * flying;
             if (a <= 0.01) continue;
@@ -151,7 +152,7 @@ export function IntroStars() {
           ctx.globalAlpha = 1;
         }
 
-        if (t < FADE_OUT_END + 0.05 && t < ARRIVE_BY + 2) raf = requestAnimationFrame(draw);
+        if (t < FADE_OUT_END + 0.05) raf = requestAnimationFrame(draw);
         else ctx.clearRect(0, 0, W, H);
       };
       raf = requestAnimationFrame(draw);
