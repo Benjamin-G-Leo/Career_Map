@@ -12,7 +12,7 @@ function parsePay(text: string): [number, number] | null {
       const n = parseFloat(m[1].replace(/,/g, ""));
       return m[2] ? n * 1000 : n;
     })
-    .filter((n) => n >= 10000 && n <= 1000000);
+    .filter((n) => n >= 10000 && n <= 10000000);
   if (!nums.length) return null;
   return [Math.min(...nums), Math.max(...nums)];
 }
@@ -25,8 +25,13 @@ function outlookKind(text: string): { cls: string; label: string } {
 }
 
 const MIN = 20000;
-const MAX = 250000;
-const pct = (n: number) => `${Math.max(0, Math.min(100, ((n - MIN) / (MAX - MIN)) * 100))}%`;
+const BASE_MAX = 250000;
+
+/** Scale each bar to fit its own range and your target, so large salaries still show. */
+function scaleFor(range: [number, number], target: number | null) {
+  const max = Math.max(BASE_MAX, range[1] * 1.15, (target ?? 0) * 1.1);
+  return (n: number) => `${Math.max(0, Math.min(100, ((n - MIN) / (max - MIN)) * 100))}%`;
+}
 
 export function ResultCards({
   careers,
@@ -73,12 +78,15 @@ export function ResultCards({
                   <span>Salary</span>
                   <strong>{c.salaryRange}</strong>
                 </div>
-                {range && (
-                  <div className={u.bar} aria-hidden="true">
-                    <div className={u.fill} style={{ left: pct(range[0]), width: `calc(${pct(range[1])} - ${pct(range[0])} + 6px)` }} />
-                    {target !== null && <div className={u.mark} style={{ left: pct(target) }} title="Your target" />}
-                  </div>
-                )}
+                {range && (() => {
+                  const pct = scaleFor(range, target);
+                  return (
+                    <div className={u.bar} aria-hidden="true">
+                      <div className={u.fill} style={{ left: pct(range[0]), width: `calc(${pct(range[1])} - ${pct(range[0])} + 6px)` }} />
+                      {target !== null && <div className={u.mark} style={{ left: pct(target) }} title="Your target" />}
+                    </div>
+                  );
+                })()}
                 {range && target !== null && <span className={u.markLabel}>Marker: your target</span>}
               </div>
               <p className={u.edu}>
