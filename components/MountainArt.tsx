@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import u from "./MountainArt.module.css";
+import { IntroStars } from "./IntroStars";
 
 const LABEL =
   "Mountains under three stars. To the stars who listen, and the dreams that are answered.";
@@ -11,7 +12,14 @@ const LABEL =
  * in light mode), so it follows the light/dark toggle.
  */
 export function MountainArt({ variant = "loader" }: { variant?: "loader" | "splash" }) {
-  return <div role="img" aria-label={LABEL} className={`${u.art} ${variant === "splash" ? u.splash : u.loader}`} />;
+  return (
+    <div
+      role="img"
+      aria-label={LABEL}
+      data-intro-art={variant === "splash" ? "" : undefined}
+      className={`${u.art} ${variant === "splash" ? u.splash : u.loader}`}
+    />
+  );
 }
 
 /**
@@ -31,6 +39,7 @@ export function Splash({ onSkip }: { onSkip?: () => void }) {
   return (
     <div className={u.splashWrap} role="status" aria-live="polite" onClick={onSkip}>
       <MountainArt variant="splash" />
+      <IntroStars />
       <span className={u.srOnly}>Loading</span>
       {onSkip && (
         <button type="button" className={u.skip} onClick={onSkip}>

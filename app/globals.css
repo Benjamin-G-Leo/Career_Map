@@ -8,11 +8,13 @@
   --accent: #3a3fbf;
   --accent-ink: #ffffff;
   --magenta: #c8189a;
-  --aurora-teal: #14b8a6;
-  --aurora-violet: #8b5cf6;
+  --aurora-deep: #ffc4e6;
+  --aurora-rose: #ff7ab8;
+  --aurora-fuchsia: #d946ef;
   --aurora-strength: 0.34;
+  --aurora-deep-strength: 0.4;
   --hi: #ff8fe0;
-  --hi-ink: #0d1a1d;
+  --hi-ink: #0a070c;
   --good: #1f7a55;
   --warn: #9a5a12;
   --bad: #a32f3a;
@@ -22,44 +24,48 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1a1d;
-    --surface: #14262a;
-    --ink: #e6efec;
-    --muted: #93aaa8;
-    --line: #26403f;
+    --bg: #08060a;
+    --surface: #140e17;
+    --ink: #f3ebf2;
+    --muted: #b5a6bb;
+    --line: #2b2030;
     --accent: #8e94ff;
-    --accent-ink: #0d1a1d;
+    --accent-ink: #0a070c;
     --magenta: #ff3fd0;
-    --aurora-teal: #2dd4bf;
-    --aurora-violet: #a78bfa;
+    --aurora-deep: #000000;
+    --aurora-rose: #ff4f9a;
+    --aurora-fuchsia: #e879f9;
     --aurora-strength: 0.46;
+    --aurora-deep-strength: 0.9;
     --hi: #ffb3ec;
     --good: #3fae84;
     --warn: #c9892f;
     --bad: #d9626d;
-    --contour: rgba(230, 239, 236, 0.07);
-    --badge-ink: #0d1a1d;
+    --contour: rgba(243, 235, 242, 0.06);
+    --badge-ink: #0a070c;
     --art: var(--magenta);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1a1d;
-  --surface: #14262a;
-  --ink: #e6efec;
-  --muted: #93aaa8;
-  --line: #26403f;
+  --bg: #08060a;
+  --surface: #140e17;
+  --ink: #f3ebf2;
+  --muted: #b5a6bb;
+  --line: #2b2030;
   --accent: #8e94ff;
-  --accent-ink: #0d1a1d;
+  --accent-ink: #0a070c;
   --magenta: #ff3fd0;
-  --aurora-teal: #2dd4bf;
-  --aurora-violet: #a78bfa;
+  --aurora-deep: #000000;
+  --aurora-rose: #ff4f9a;
+  --aurora-fuchsia: #e879f9;
   --aurora-strength: 0.46;
+  --aurora-deep-strength: 0.9;
   --hi: #ffb3ec;
   --good: #3fae84;
   --warn: #c9892f;
   --bad: #d9626d;
-  --contour: rgba(230, 239, 236, 0.07);
-  --badge-ink: #0d1a1d;
+  --contour: rgba(243, 235, 242, 0.06);
+  --badge-ink: #0a070c;
   --art: var(--magenta);
 }
 * { box-sizing: border-box; }
