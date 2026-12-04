@@ -1,1 +1,93 @@
-# Career_Map
+# Career Map
+
+Career Map suggests careers based on your interests, pay goals, education and location. It runs on **your own OpenRouter API key** and **free models only**, so there is no database, no accounts and no stored user data.
+
+## Features
+
+- **Bring your own key (BYOK):** paste an OpenRouter key; it is used only in your browser.
+- **Free models only:** the model list is filtered to `:free` models with zero prompt and completion pricing, and the request code refuses any other model id.
+- **Personalised profile:** interests, minimum salary, education you'd pursue, location and free-form notes.
+- **Structured results:** six careers, each with why it fits, a salary range, education needed, outlook, next steps and source links.
+- **Optional web search:** off by default (see [Costs and limits](#costs-and-limits)).
+- **Friendly errors:** clear messages for rate limits (HTTP 429), bad keys and malformed model output (one automatic retry).
+
+## How it works
+
+1. You paste your OpenRouter key. It is held in `sessionStorage`, so it disappears when the tab closes.
+2. The browser calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
+3. You fill in your profile and choose a model.
+4. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
+5. The response is parsed and rendered as cards.
+
+There is no backend. All calls go from your browser straight to openrouter.ai, so this app's host never sees your key or your answers.
+
+## Tech stack
+
+- Next.js (App Router) and React, written in TypeScript
+- CSS Modules for styling
+- OpenRouter HTTP API (no SDK)
+
+## Getting started
+
+Requires Node.js 20 or later.
+
+```bash
+git clone https://github.com/Benjamin-G-Leo/Career_Map.git
+cd Career_Map
+npm install
+npm run dev
+```
+
+Open http://localhost:3000, paste a key from https://openrouter.ai/keys and fill in the form.
+
+Other scripts:
+
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+npx tsc --noEmit  # typecheck
+```
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `app/page.tsx` | Single-page UI: key entry, profile form, model picker, results |
+| `app/page.module.css` | Styles |
+| `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
+| `graphify-out/` | Generated knowledge graph of this codebase (see below) |
+
+## Costs and limits
+
+- Free models are limited to **20 requests per minute**.
+- Accounts with under $10 of purchased credits are limited to about **50 requests per day**; accounts above that get about 1,000. The daily cap is per account, not per model. Check OpenRouter's docs for current numbers.
+- One search is one request.
+- **Web search is the exception to "free":** OpenRouter charges credits for its web plugin even when the model is free. That is why it is an opt-in checkbox.
+
+## Privacy and security
+
+- The key lives in `sessionStorage` only and is sent only to openrouter.ai.
+- Nothing is logged or stored by this app.
+- Anyone with your key can spend your credits, so use a key with a spending limit and revoke it if it leaks.
+
+## Limitations
+
+- Results are AI-generated estimates, **not verified salary or labour-market data**. Without web search the model answers from its own knowledge, which may be out of date.
+- Free models vary a lot in quality; small ones may return weaker or malformed answers.
+- Results are not saved; refreshing the page clears them.
+
+## Deployment
+
+The app is fully client-side, so it deploys as a standard Next.js project (for example on Vercel: import the GitHub repo and accept the defaults). No environment variables are needed.
+
+## Roadmap
+
+- Structured interest picker, salary slider and priorities (remote, work-life balance, stability)
+- Persist the last results in the tab
+- Compare careers side by side and export to PDF
+- Follow-up chat about a chosen career
+- Better layout and mobile polish
+
+## Codebase knowledge graph
+
+`graphify-out/` contains a knowledge graph of this repository generated with [graphify](https://github.com/safishamsi/graphify): `GRAPH_REPORT.md` (plain-language summary), `graph.json` (queryable graph). Regenerate it after big changes with `/graphify . --update`.
