@@ -6,7 +6,7 @@ Career Map suggests careers based on your interests, pay goals, education and lo
 
 ## Description
 
-Choosing a career is hard when you don't know what options exist. Career Map asks what you're into (for example "biology, helping people, some coding"), what a good workday looks like for you, what you want to earn, how much education you'd pursue, which skills you already have and where you'd like to work. It then asks an AI model, using a key you supply, to propose six matching careers. Each suggestion explains why it fits and gives a salary estimate, the education needed, the job outlook and concrete next steps. Nothing is stored on a server, and it only uses OpenRouter's free models.
+Choosing a career is hard when you don't know what options exist. Career Map asks what you're into (for example "biology, helping people, some coding"), what a good workday looks like for you, what you want to earn, how much education you'd pursue, which skills you already have and where you'd like to work. It then asks an AI model, using a key you supply, to propose 10 to 15 matching careers (it asks for 12). Each suggestion explains why it fits and gives a salary estimate, the education needed, the job outlook and concrete next steps. Nothing is stored on a server, and it only uses OpenRouter's free models.
 
 ## Features
 
@@ -45,7 +45,7 @@ There is no backend. All calls go from your browser straight to openrouter.ai, s
 ```
 Browser (Career Map UI)  ──key + profile──▶  openrouter.ai  ──▶  free model
         ▲                                                            │
-        └──────────── JSON list of 6 careers ◀───────────────────────┘
+        └──────────── JSON list of ~12 careers ◀───────────────────────┘
 ```
 
 Under the hood (`lib/openrouter.ts`):
@@ -110,7 +110,7 @@ npx tsc --noEmit  # typecheck
 - The key lives in `sessionStorage` only and is sent only to openrouter.ai.
 - Nothing is logged or stored by this app.
 - Anyone with your key can spend your credits, so use a key with a spending limit and revoke it if it leaks.
-- Model replies are treated as untrusted: they are validated and coerced to plain strings, capped at 8 careers, and only `http(s)` source links are kept. Everything is rendered as text, never as HTML.
+- Model replies are treated as untrusted: they are validated and coerced to plain strings, capped at 15 careers, and only `http(s)` source links are kept. Everything is rendered as text, never as HTML.
 - Production responses carry a Content-Security-Policy that allows connections only to this site and openrouter.ai, plus `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer` and a restrictive `Permissions-Policy` (see `next.config.ts`).
 - The key is validated against OpenRouter's free `/auth/key` endpoint, so a bad key fails before you spend a request.
 

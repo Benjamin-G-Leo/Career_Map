@@ -26,7 +26,7 @@ export function ConnectScreen({ onConnect }: { onConnect: (key: string) => Promi
         <h1>Find work that fits the life you want.</h1>
         <p>
           Answer five short steps about what you enjoy, what you want to earn and how much
-          learning you&apos;re up for. Career Map suggests six careers, each with pay, outlook
+          learning you&apos;re up for. Career Map suggests 10 to 15 careers, each with pay, outlook
           and next steps.
         </p>
         <p>It runs on your own OpenRouter key and free models only, so nothing is stored.</p>
