@@ -2,4 +2,4 @@
 .main section { display: grid; gap: .6rem; }
 .main input, .main textarea, .main select { padding: .6rem; font: inherit; }
 .main button { padding: .6rem 1rem; font: inherit; cursor: pointer; }
-.main article { border: 1px solid #8884; border-radius: 8px; padding: 1rem; }
+.main article { overflow-wrap: anywhere; border: 1px solid #8884; border-radius: 8px; padding: 1rem; }
