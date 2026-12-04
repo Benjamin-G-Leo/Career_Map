@@ -13,6 +13,7 @@ export function Wizard({
   web,
   setWeb,
   initialStep,
+  onStepChange,
   onFinish,
 }: {
   answers: Record<string, string>;
@@ -23,6 +24,7 @@ export function Wizard({
   web: boolean;
   setWeb: (w: boolean) => void;
   initialStep: number;
+  onStepChange: (step: number) => void;
   onFinish: () => void;
 }) {
   const [i, setI] = useState(initialStep);
@@ -33,6 +35,7 @@ export function Wizard({
   const go = (n: number) => {
     setDir(n > i ? "fwd" : "back");
     setI(n);
+    onStepChange(n);
   };
 
   return (
