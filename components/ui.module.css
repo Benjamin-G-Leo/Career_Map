@@ -68,6 +68,15 @@
 .tick { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex: none; transition: all 160ms; }
 .choice[aria-pressed="true"] .tick { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 45%, transparent 50%); }
 
+.stack { display: grid; gap: 14px; }
+.addRow { display: flex; gap: 10px; }
+.addRow .input { flex: 1; min-width: 0; }
+.moneyBox { display: flex; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 4px; width: fit-content; max-width: 100%; }
+.moneyBox:focus-within { border-color: var(--accent); }
+.moneyBox > span:first-child { font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--muted); }
+.moneyInput { width: 9ch; min-width: 0; max-width: 100%; border: 0; background: transparent; color: var(--ink); font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -0.02em; padding: 0; outline: none; field-sizing: content; }
+.moneyInput:disabled { opacity: 0.5; }
+.per { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 .money { font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.02em; margin: 0; }
 .range { width: 100%; accent-color: var(--accent); height: 28px; }
 .flex { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
