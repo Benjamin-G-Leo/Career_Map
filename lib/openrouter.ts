@@ -18,7 +18,7 @@ export type Career = {
   sources: string[];
 };
 
-const MAX_CAREERS = 8;
+const MAX_CAREERS = 15;
 
 const str = (v: unknown): string =>
   typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
@@ -83,7 +83,7 @@ async function recommendOnce(
   // Hard guard: never send a request to a non-free model.
   if (!model.endsWith(":free")) throw new Error("Only free models are allowed.");
 
-  const prompt = `You are a career advisor. Suggest 6 careers for this person.
+  const prompt = `You are a career advisor. Suggest 12 different careers for this person (between 10 and 15), ordered from best fit to weakest, with a mix of obvious and less obvious options. Keep each field concise.
 Interests: ${profile.interests}
 Minimum desired annual salary: ${profile.minSalary || "not specified"}
 Education they're willing to pursue: ${profile.education || "not specified"}
