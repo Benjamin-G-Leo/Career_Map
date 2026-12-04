@@ -2,6 +2,12 @@
 
 Career Map suggests careers based on your interests, pay goals, education and location. It runs on **your own OpenRouter API key** and **free models only**, so there is no database, no accounts and no stored user data.
 
+**Live site: https://careermap-ben-c6ea.vercel.app**
+
+## Description
+
+Choosing a career is hard when you don't know what options exist. Career Map asks what you're into (for example "biology, helping people, some coding"), what you want to earn, and how much education you'd pursue. It then asks an AI model, using a key you supply, to propose six matching careers. Each suggestion explains why it fits and gives a salary estimate, the education needed, the job outlook and concrete next steps. Nothing is stored on a server, and it only uses OpenRouter's free models.
+
 ## Features
 
 - **Bring your own key (BYOK):** paste an OpenRouter key; it is used only in your browser.
@@ -20,6 +26,19 @@ Career Map suggests careers based on your interests, pay goals, education and lo
 5. The response is parsed and rendered as cards.
 
 There is no backend. All calls go from your browser straight to openrouter.ai, so this app's host never sees your key or your answers.
+
+```
+Browser (Career Map UI)  ──key + profile──▶  openrouter.ai  ──▶  free model
+        ▲                                                            │
+        └──────────── JSON list of 6 careers ◀───────────────────────┘
+```
+
+Under the hood (`lib/openrouter.ts`):
+
+- `listFreeModels()` fetches the model list and keeps only ids ending in `:free` with zero pricing.
+- `recommend()` refuses any non-`:free` model, sends the profile prompt, extracts the JSON array from the reply, and retries once if the output is malformed. It does not retry rate-limit or auth errors.
+- A 429 response becomes a clear message about the free-tier limits.
+- `app/page.tsx` holds the UI state: key entry, profile form, model picker, loading and error states, and result cards.
 
 ## Tech stack
 
@@ -78,7 +97,7 @@ npx tsc --noEmit  # typecheck
 
 ## Deployment
 
-The app is fully client-side, so it deploys as a standard Next.js project (for example on Vercel: import the GitHub repo and accept the defaults). No environment variables are needed.
+The app is fully client-side, so it deploys as a standard Next.js project with no environment variables. It is hosted on Vercel at https://careermap-ben-c6ea.vercel.app, and every push to `main` redeploys automatically. To host your own copy, import the GitHub repo on Vercel and accept the defaults.
 
 ## Roadmap
 

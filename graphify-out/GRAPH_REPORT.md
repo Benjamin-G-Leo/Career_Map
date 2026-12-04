@@ -1,7 +1,7 @@
 # Graph Report - Career_Map  (2026-12-04)
 
 ## Corpus Check
-- Corpus is ~2,295 words - fits in a single context window. You may not need a graph.
+- Corpus is ~2,540 words - fits in a single context window. You may not need a graph.
 
 ## Summary
 - 71 nodes · 80 edges · 8 communities (7 shown, 1 thin omitted)
