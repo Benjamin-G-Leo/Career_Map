@@ -12,8 +12,20 @@
   animation: arrive 900ms ease-out both, breathe 5s ease-in-out 900ms infinite;
 }
 
+/* On a computer screen the artwork stretches to fill the whole window, behind the compass.
+   It is stretched to the window's shape (not cropped), so the stars and the quote stay in view. */
 @media (min-width: 900px) {
-  .loader { width: min(400px, 34vw); margin-top: 0; }
+  .loader {
+    --art-peak: 0.5;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    margin-top: 0;
+    aspect-ratio: auto;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
 }
 
 /* Home page splash: fades in only if loading takes a moment. */
@@ -29,11 +41,11 @@
 
 @keyframes arrive {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
+  to { opacity: var(--art-peak, 1); transform: none; }
 }
 @keyframes breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.72; }
+  0%, 100% { opacity: var(--art-peak, 1); }
+  50% { opacity: calc(var(--art-peak, 1) * 0.72); }
 }
 
 .srOnly {

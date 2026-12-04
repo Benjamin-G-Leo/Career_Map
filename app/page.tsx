@@ -15,6 +15,9 @@ import s from "./page.module.css";
 const KEY = "career-map-openrouter-key";
 type Phase = "connect" | "wizard" | "writing" | "results";
 
+// Extra time the loading screen stays up after the careers arrive (not applied to errors).
+const LOADING_EXTRA_MS = 2000;
+
 export default function Home() {
   const [phase, setPhase] = useState<Phase>("connect");
   const [key, setKey] = useState("");
@@ -66,6 +69,8 @@ export default function Home() {
     try {
       const c = await recommend(key, model, buildProfile(answers), web);
       if (!c.length) throw new Error("The model returned no careers. Try another model.");
+      // Keep the loading screen up a little longer once the answer is in.
+      await new Promise((resolve) => setTimeout(resolve, LOADING_EXTRA_MS));
       setCareers(c);
       setPhase("results");
     } catch (e) {

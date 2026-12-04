@@ -122,7 +122,7 @@
 @keyframes ping { 0%, 20% { transform: scale(0.2); opacity: 0; } 40% { transform: scale(1.25); opacity: 1; } 55%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
 .you { fill: var(--hi); stroke: var(--ink); stroke-width: 2; }
 .youText { fill: var(--hi-ink); font-weight: 700; font-size: 13px; text-anchor: middle; }
-.mapText { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 1.2rem; }
+.mapText { text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: 1.2rem; }
 
 /* ---------- results ---------- */
 .resHead { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
