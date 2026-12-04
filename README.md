@@ -6,7 +6,7 @@ Career Map suggests careers based on your interests, pay goals, education and lo
 
 ## Description
 
-Choosing a career is hard when you don't know what options exist. Career Map asks what you're into (for example "biology, helping people, some coding"), what you want to earn, and how much education you'd pursue. It then asks an AI model, using a key you supply, to propose six matching careers. Each suggestion explains why it fits and gives a salary estimate, the education needed, the job outlook and concrete next steps. Nothing is stored on a server, and it only uses OpenRouter's free models.
+Choosing a career is hard when you don't know what options exist. Career Map asks what you're into (for example "biology, helping people, some coding"), what a good workday looks like for you, what you want to earn, how much education you'd pursue, which skills you already have and where you'd like to work. It then asks an AI model, using a key you supply, to propose six matching careers. Each suggestion explains why it fits and gives a salary estimate, the education needed, the job outlook and concrete next steps. Nothing is stored on a server, and it only uses OpenRouter's free models.
 
 ## Features
 
@@ -20,20 +20,25 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
   5. **Place and notes:** 50 places and 50 personal notes, then the model picker.
 - **Your own words everywhere:** every list takes custom entries ("Add your own", or "Something else" for education), so you are never limited to the options shown.
 - **Visual results:** career cards with an outlook badge (growing, steady, declining), a salary range bar with your target marked, and expandable next steps and sources.
-- **Spinning compass** loader while the model works: a needle spins up and settles while career nodes light up around a dial.
-- **Drifting aurora background:** slow glows of indigo, magenta and teal, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step. Reduced-motion settings keep it still.
-- **Mountains-and-stars artwork** on the loading screen (and as a splash if the home page takes a moment to load): magenta in dark mode, deep plum in light mode. The image is an alpha mask in `public/mountains.png`, tinted by the theme.
-- **Indigo and magenta theme** with a light/dark toggle.
 - **Optional web search:** off by default (see [Costs and limits](#costs-and-limits)).
 - **Friendly errors:** clear messages for rate limits (HTTP 429), bad keys and malformed model output (one automatic retry).
+
+## Look and feel
+
+- **Indigo and magenta theme** that follows your system's light or dark setting, with a toggle to override it. Selected options, buttons and the progress route glow magenta.
+- **Drifting aurora background:** slow glows of indigo, magenta and teal, with a soft ribbon of light, drift behind frosted-glass cards. They shift a little further across the screen at each step.
+- **Spinning compass loader** while the model works: a needle spins up and settles while career nodes light up around a dial.
+- **Mountains-and-stars artwork** on the loading screen. On a computer it stretches to fill the whole window behind the compass; on a phone it sits under the compass. It also appears as a splash if the home page takes a moment to load. It is magenta in dark mode and deep plum in light mode. The image is an alpha mask in `public/mountains.png`, tinted by the theme. On computer screens it is stretched to the window's shape rather than cropped, so the stars and the quote always stay in view, at the cost of some distortion on very wide windows.
+- **Type:** Bricolage Grotesque for headings and Instrument Sans for body text, self-hosted through `next/font`.
 
 ## How it works
 
 1. You paste your OpenRouter key. It is held in `sessionStorage`, so it disappears when the tab closes.
-2. The browser calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
-3. You answer the five steps and choose a model.
-4. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
-5. The response is parsed and rendered as cards.
+2. The browser checks the key with `GET https://openrouter.ai/api/v1/auth/key`, which is free, so a bad key fails right away.
+3. It calls `GET https://openrouter.ai/api/v1/models` and keeps only free models.
+4. You answer the five steps and choose a model.
+5. The browser calls `POST https://openrouter.ai/api/v1/chat/completions` directly with a prompt asking for a JSON array of careers.
+6. The response is validated and rendered as cards. After the answer arrives, the loading screen stays up two seconds longer (`LOADING_EXTRA_MS` in `app/page.tsx`). Errors skip that wait.
 
 There is no backend. All calls go from your browser straight to openrouter.ai, so this app's host never sees your key or your answers.
 
@@ -53,7 +58,8 @@ Under the hood (`lib/openrouter.ts`):
 ## Tech stack
 
 - Next.js (App Router) and React, written in TypeScript
-- CSS Modules for styling
+- CSS Modules for styling, with theme colours as CSS variables in `app/globals.css`
+- `next/font` for self-hosted fonts
 - OpenRouter HTTP API (no SDK)
 
 ## Getting started
@@ -82,6 +88,9 @@ npx tsc --noEmit  # typecheck
 | Path | Purpose |
 | --- | --- |
 | `app/page.tsx` | App state and phases: connect, wizard, loading, results |
+| `app/globals.css` | Theme tokens for light and dark mode (colours, aurora strength, artwork colour) |
+| `app/layout.tsx` | Fonts and page metadata |
+| `next.config.ts` | Security headers and the Content-Security-Policy (production only) |
 | `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and splash), `ThemeToggle`, shared `ui.module.css` |
 | `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
@@ -104,11 +113,19 @@ npx tsc --noEmit  # typecheck
 - Production responses carry a Content-Security-Policy that allows connections only to this site and openrouter.ai, plus `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer` and a restrictive `Permissions-Policy` (see `next.config.ts`).
 - The key is validated against OpenRouter's free `/auth/key` endpoint, so a bad key fails before you spend a request.
 
+## Accessibility
+
+- Colour contrast was checked for text and buttons in both themes (4.5:1 or better), including the badges and the magenta accents.
+- Every input has a label, each screen has one `h1`, and the progress route and option groups are exposed to screen readers.
+- `prefers-reduced-motion` turns off the aurora drift, the compass spin, the step slides and the artwork fade.
+- The aurora, route and artwork are decorative and hidden from assistive technology, apart from a text description of the artwork.
+
 ## Limitations
 
 - Results are AI-generated estimates, **not verified salary or labour-market data**. Without web search the model answers from its own knowledge, which may be out of date.
 - Free models vary a lot in quality; small ones may return weaker or malformed answers.
 - Results and answers are not saved; refreshing the page clears them.
+- There is no automated test suite yet. Behaviour was checked by hand in the browser and with throwaway scripts against mocked and live OpenRouter responses, so a regression could slip through.
 - The 50-option lists are English-only and worded for a general audience, so they are a starting point rather than a complete taxonomy of careers.
 
 ## Deployment
@@ -121,6 +138,7 @@ The app is fully client-side, so it deploys as a standard Next.js project with n
 - Persist the last results in the tab
 - Compare careers side by side and export to PDF
 - Follow-up chat about a chosen career
+- An automated test suite (unit tests for the OpenRouter client and the wizard)
 
 ## Codebase knowledge graph
 
