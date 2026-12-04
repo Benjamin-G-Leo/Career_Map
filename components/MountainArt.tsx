@@ -1,3 +1,5 @@
+"use client";
+import { useEffect } from "react";
 import u from "./MountainArt.module.css";
 
 const LABEL =
@@ -12,12 +14,29 @@ export function MountainArt({ variant = "loader" }: { variant?: "loader" | "spla
   return <div role="img" aria-label={LABEL} className={`${u.art} ${variant === "splash" ? u.splash : u.loader}`} />;
 }
 
-/** Shown while the home page works out whether you're already connected. Fades in late so quick loads never flash it. */
-export function Splash() {
+/**
+ * The first-visit intro: the artwork fills the page for a few seconds when the site first opens in a tab.
+ * Skip it with the button, a click, or Enter, Space or Escape.
+ */
+export function Splash({ onSkip }: { onSkip?: () => void }) {
+  useEffect(() => {
+    if (!onSkip) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") onSkip();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onSkip]);
+
   return (
-    <div className={u.splashWrap} role="status" aria-live="polite">
+    <div className={u.splashWrap} role="status" aria-live="polite" onClick={onSkip}>
       <MountainArt variant="splash" />
       <span className={u.srOnly}>Loading</span>
+      {onSkip && (
+        <button type="button" className={u.skip} onClick={onSkip}>
+          Skip intro
+        </button>
+      )}
     </div>
   );
 }

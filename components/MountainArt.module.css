@@ -12,32 +12,33 @@
   animation: arrive 900ms ease-out both, breathe 5s ease-in-out 900ms infinite;
 }
 
-/* On a computer screen the artwork stretches to fill the whole window, behind the compass.
-   It is stretched to the window's shape (not cropped), so the stars and the quote stay in view. */
-@media (min-width: 900px) {
-  .loader {
-    --art-peak: 0.5;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    width: auto;
-    margin-top: 0;
-    aspect-ratio: auto;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-  }
-}
-
-/* Home page splash: fades in only if loading takes a moment. */
+/* First-visit intro: shows almost at once and stays for a few seconds. The 120ms head start
+   means anything that loads faster than that (a repeat visit) never flashes the artwork. */
 .splash {
   width: min(380px, 80vw);
-  animation: arrive 900ms ease-out 350ms both;
+  animation: arrive 900ms ease-out 120ms both;
 }
 .splashWrap {
   display: grid;
-  place-items: center;
-  min-height: 55vh;
+  justify-items: center;
+  align-content: center;
+  gap: 28px;
+  min-height: 60vh;
+  cursor: pointer;
 }
+.skip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.skip:hover { border-color: var(--magenta); transform: translateY(-1px); }
 
 @keyframes arrive {
   from { opacity: 0; transform: translateY(10px); }
@@ -55,6 +56,27 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* On a computer screen the artwork stretches to fill the whole window, behind the page.
+   It is stretched to the window's shape (not cropped), so the stars and the quote stay in view.
+   This block comes last on purpose: it must override the smaller widths set above. */
+@media (min-width: 900px) {
+  .loader,
+  .splash {
+    --art-peak: 0.55;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    margin-top: 0;
+    aspect-ratio: auto;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+  .splashWrap { align-content: end; min-height: calc(100vh - 170px); }
+  /* In the corner, so it never covers the quote. */
+  .skip { position: fixed; right: 32px; bottom: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
