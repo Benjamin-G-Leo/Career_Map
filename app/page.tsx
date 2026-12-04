@@ -1,88 +1,144 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Career, Profile, listFreeModels, recommend } from "@/lib/openrouter";
-import styles from "./page.module.css";
+import { Career, checkKey, listFreeModels, recommend } from "@/lib/openrouter";
+import { DEFAULT_PAY, STEPS, buildProfile } from "@/lib/questions";
+import { ConnectScreen } from "@/components/ConnectScreen";
+import { Wizard } from "@/components/Wizard";
+import { MappingLoader } from "@/components/MappingLoader";
+import { ResultCards } from "@/components/ResultCards";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import u from "@/components/ui.module.css";
+import s from "./page.module.css";
 
 const KEY = "career-map-openrouter-key";
+type Phase = "connect" | "wizard" | "writing" | "results";
 
 export default function Home() {
+  const [phase, setPhase] = useState<Phase>("connect");
   const [key, setKey] = useState("");
   const [models, setModels] = useState<{ id: string; name: string }[]>([]);
   const [model, setModel] = useState("");
   const [web, setWeb] = useState(false);
-  const [profile, setProfile] = useState<Profile>({
-    interests: "", minSalary: "", education: "", location: "", extra: "",
-  });
+  const [answers, setAnswers] = useState<Record<string, string>>({ pay: DEFAULT_PAY });
   const [careers, setCareers] = useState<Career[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [startStep, setStartStep] = useState(0);
   const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+
+  async function connect(k: string) {
+    await checkKey(k);
+    const m = await listFreeModels(k);
+    if (!m.length) throw new Error("No free models are available right now.");
+    sessionStorage.setItem(KEY, k);
+    setKey(k);
+    setModels(m);
+    setModel(m[0].id);
+    setPhase("wizard");
+  }
 
   useEffect(() => {
     const saved = sessionStorage.getItem(KEY);
-    if (saved) connect(saved);
+    (async () => {
+      if (saved) {
+        try {
+          await checkKey(saved);
+          const m = await listFreeModels(saved);
+          if (m.length) {
+            setKey(saved);
+            setModels(m);
+            setModel(m[0].id);
+            setPhase("wizard");
+          }
+        } catch {
+          sessionStorage.removeItem(KEY);
+        }
+      }
+      setReady(true);
+    })();
   }, []);
 
-  async function connect(k: string) {
+  async function find() {
+    setPhase("writing");
     setError("");
     try {
-      const m = await listFreeModels(k);
-      if (!m.length) throw new Error("No free models available.");
-      sessionStorage.setItem(KEY, k);
-      setKey(k); setModels(m); setModel(m[0].id);
+      const c = await recommend(key, model, buildProfile(answers), web);
+      if (!c.length) throw new Error("The model returned no careers. Try another model.");
+      setCareers(c);
+      setPhase("results");
     } catch (e) {
       setError((e as Error).message);
+      setStartStep(STEPS.length - 1);
+      setPhase("wizard");
     }
   }
 
-  async function go() {
-    setBusy(true); setError(""); setCareers([]);
-    try { setCareers(await recommend(key, model, profile, web)); }
-    catch (e) { setError((e as Error).message); }
-    setBusy(false);
+  function changeKey() {
+    sessionStorage.removeItem(KEY);
+    setKey("");
+    setModels([]);
+    setPhase("connect");
   }
 
-  const set = (f: keyof Profile) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setProfile({ ...profile, [f]: e.target.value });
+  const target = answers.pay ? Number(answers.pay) : null;
 
   return (
-    <main className={styles.main}>
-      <h1>Career Map</h1>
-      {!models.length ? (
-        <section key="connect">
-          <p>Bring your own OpenRouter key. It stays in this browser tab only and is sent only to openrouter.ai. Only free models are used.</p>
-          <input type="password" placeholder="sk-or-..." onChange={(e) => setKey(e.target.value)} />
-          <button onClick={() => connect(key)}>Connect</button>
-        </section>
-      ) : (
-        <section key="profile">
-          <textarea placeholder="Your interests (e.g. design, biology, helping people)" value={profile.interests} onChange={set("interests")} />
-          <input placeholder="Minimum yearly salary (e.g. $70,000)" value={profile.minSalary} onChange={set("minSalary")} />
-          <input placeholder="Education you'd pursue (e.g. 4-year degree)" value={profile.education} onChange={set("education")} />
-          <input placeholder="Location" value={profile.location} onChange={set("location")} />
-          <textarea placeholder="Anything else" value={profile.extra} onChange={set("extra")} />
-          <select value={model} onChange={(e) => setModel(e.target.value)}>
-            {models.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-          <label>
-            <input type="checkbox" checked={web} onChange={(e) => setWeb(e.target.checked)} />
-            {" "}Search the web (OpenRouter charges credits for this, even on free models)
-          </label>
-          <button disabled={busy || !profile.interests} onClick={go}>
-            {busy ? "Thinking…" : "Find careers"}
-          </button>
-        </section>
-      )}
-      {error && <p role="alert">{error}</p>}
-      {careers.map((c) => (
-        <article key={c.title}>
-          <h2>{c.title}</h2>
-          <p>{c.why}</p>
-          <p><b>Salary:</b> {c.salaryRange} · <b>Education:</b> {c.education}</p>
-          <p><b>Outlook:</b> {c.outlook}</p>
-          <ul>{c.nextSteps?.map((s) => <li key={s}>{s}</li>)}</ul>
-          {c.sources?.map((s) => <div key={s}><a href={s} target="_blank" rel="noreferrer">{s}</a></div>)}
-        </article>
-      ))}
-    </main>
+    <div className={u.shell}>
+      <header className={u.top}>
+        <div className={u.brand}>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m15.5 8.5-2 5-5 2 2-5z" />
+          </svg>
+          Career Map
+        </div>
+        <div className={u.topActions}>
+          {phase !== "connect" && (
+            <button type="button" className={u.textBtn} onClick={changeKey}>
+              Use a different key
+            </button>
+          )}
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <main>
+        {error && (
+          <p className={s.alert} role="alert">
+            {error}
+          </p>
+        )}
+        {phase === "connect" && ready && <ConnectScreen onConnect={connect} />}
+        {phase === "wizard" && (
+          <Wizard
+            key={startStep}
+            answers={answers}
+            setAnswer={(id, v) => setAnswers((a) => ({ ...a, [id]: v }))}
+            models={models}
+            model={model}
+            setModel={setModel}
+            web={web}
+            setWeb={setWeb}
+            initialStep={startStep}
+            onFinish={find}
+          />
+        )}
+        {phase === "writing" && <MappingLoader />}
+        {phase === "results" && (
+          <ResultCards
+            careers={careers}
+            target={target}
+            onEdit={() => {
+              setStartStep(STEPS.length - 1);
+              setPhase("wizard");
+            }}
+            onRestart={() => {
+              setAnswers({ pay: DEFAULT_PAY });
+              setStartStep(0);
+              setPhase("wizard");
+            }}
+          />
+        )}
+      </main>
+    </div>
   );
 }

@@ -12,8 +12,9 @@ Choosing a career is hard when you don't know what options exist. Career Map ask
 
 - **Bring your own key (BYOK):** paste an OpenRouter key; it is used only in your browser.
 - **Free models only:** the model list is filtered to `:free` models with zero prompt and completion pricing, and the request code refuses any other model id.
-- **Personalised profile:** interests, minimum salary, education you'd pursue, location and free-form notes.
-- **Structured results:** six careers, each with why it fits, a salary range, education needed, outlook, next steps and source links.
+- **Five-step guided flow:** interests (tap-to-select chips), workday style, salary slider and priorities, education, and place. A dotted route shows your progress and lets you go back.
+- **Visual results:** career cards with an outlook badge (growing, steady, declining), a salary range bar with your target marked, and expandable next steps and sources.
+- **Mapping animation** while the model works, and a light/dark theme toggle.
 - **Optional web search:** off by default (see [Costs and limits](#costs-and-limits)).
 - **Friendly errors:** clear messages for rate limits (HTTP 429), bad keys and malformed model output (one automatic retry).
 
@@ -71,8 +72,9 @@ npx tsc --noEmit  # typecheck
 
 | Path | Purpose |
 | --- | --- |
-| `app/page.tsx` | Single-page UI: key entry, profile form, model picker, results |
-| `app/page.module.css` | Styles |
+| `app/page.tsx` | App state and phases: connect, wizard, loading, results |
+| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader`, `ResultCards`, `ThemeToggle`, shared `ui.module.css` |
+| `lib/questions.ts` | The five steps, their questions, and how answers become the model prompt |
 | `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
 | `graphify-out/` | Generated knowledge graph of this codebase (see below) |
 
@@ -88,6 +90,9 @@ npx tsc --noEmit  # typecheck
 - The key lives in `sessionStorage` only and is sent only to openrouter.ai.
 - Nothing is logged or stored by this app.
 - Anyone with your key can spend your credits, so use a key with a spending limit and revoke it if it leaks.
+- Model replies are treated as untrusted: they are validated and coerced to plain strings, capped at 8 careers, and only `http(s)` source links are kept. Everything is rendered as text, never as HTML.
+- Production responses carry a Content-Security-Policy that allows connections only to this site and openrouter.ai, plus `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer` and a restrictive `Permissions-Policy` (see `next.config.ts`).
+- The key is validated against OpenRouter's free `/auth/key` endpoint, so a bad key fails before you spend a request.
 
 ## Limitations
 
@@ -101,11 +106,10 @@ The app is fully client-side, so it deploys as a standard Next.js project with n
 
 ## Roadmap
 
-- Structured interest picker, salary slider and priorities (remote, work-life balance, stability)
+- Interactive career map: a node graph with you at the centre and careers sized by fit
 - Persist the last results in the tab
 - Compare careers side by side and export to PDF
 - Follow-up chat about a chosen career
-- Better layout and mobile polish
 
 ## Codebase knowledge graph
 
