@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.svg" width="88" alt="A compass">
+
 # Career Map
 
 **Find work that fits the life you want.<br>Five short steps, about a dozen careers, each with pay, outlook and next steps.**
@@ -10,7 +12,7 @@
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-free_models_only-D946EF)
 ![Accounts](https://img.shields.io/badge/Accounts-none-22A06B)
 
-[**Try it**](https://careermap-pearl.vercel.app) · [**What you get**](#what-you-get) · [**How it works**](#how-it-works) · [**Getting started**](#getting-started) · [**Privacy**](#privacy-and-security)
+[**Try it**](https://careermap-pearl.vercel.app) · [**What you get**](#what-you-get) · [**How it works**](#how-it-works) · [**The logic**](#the-logic) · [**Getting started**](#getting-started) · [**Privacy**](#privacy-and-security)
 
 <a href="https://careermap-pearl.vercel.app"><img src="docs/screenshots/home.jpg" width="820" alt="Career Map home screen: Find work that fits the life you want"></a>
 
@@ -61,6 +63,18 @@ answers.
 2. **Answer five steps** and choose from the free models available right now.
 3. **Get your matches.** The reply is checked, cleaned and shown as cards.
 
+## The logic
+
+1. **Filter the models.** Only models whose ID ends in `:free` and whose prices are zero are listed. The same ID check runs again
+   before a request is sent, so a paid model can't slip through.
+2. **Build the prompt.** Your answers become one request for 12 careers, best fit first, as a JSON list.
+3. **Find the list.** Some models add extra text, so the app picks out the part between the square brackets.
+4. **Clean it.** Every field is turned into plain text. Entries without a title are dropped, the list stops at 15, and only
+   `http(s)` links are kept.
+5. **Handle problems.** An unreadable reply is tried once more. A rejected key or a rate limit isn't retried, because trying
+   again wouldn't help; you get a clear message instead.
+6. **Draw the cards.** Dollar amounts are read from the salary text to draw the bar and mark your target on it.
+
 ## Getting started
 
 Requires Node.js 20 or later.
@@ -106,12 +120,36 @@ npx tsc --noEmit  # typecheck
 - There is no automated test suite yet. Behaviour was checked by hand in the browser and with throwaway scripts against mocked and live OpenRouter responses, so a regression could slip through.
 - The 50-option lists are English-only and worded for a general audience, so they are a starting point rather than a complete taxonomy of careers.
 
-## Built with
+## Why these tools
 
-- Next.js (App Router) and React, written in TypeScript
-- CSS Modules for styling, with theme colours as CSS variables in `app/globals.css`
-- `next/font` for self-hosted fonts
-- OpenRouter HTTP API (no SDK)
+| Technology | What it does here | Why it fits |
+|---|---|---|
+| **Next.js 16** | Builds and serves the app | Fast pages, self-hosted fonts and security headers in one place |
+| **React 19** | The five steps and results | Each stage of the app is its own component |
+| **TypeScript** | The code itself | AI replies are unpredictable, so it helps to define exactly what a career looks like |
+| **OpenRouter** | Runs the AI model | One API for many models, including free ones, and it can be called from the browser with your own key |
+| **`sessionStorage`** | Holds your key | The browser clears it when you close the tab |
+| **CSS Modules** | Styling | Keeps each component's styles separate |
+| **Vercel** | Hosting | Every push to `main` publishes the app |
+
+## What each file does
+
+| File | What it does |
+|---|---|
+| [`page.tsx`](app/page.tsx) | Runs the app: connect, questions, loading, results |
+| [`layout.tsx`](app/layout.tsx), [`globals.css`](app/globals.css) | Fonts, page details and theme colours |
+| [`openrouter.ts`](lib/openrouter.ts) | Checks the key, lists free models, asks for careers and cleans the reply |
+| [`questions.ts`](lib/questions.ts) | The five steps, their options, and how answers become a prompt |
+| [`intro.ts`](lib/intro.ts) | Timing for the opening animation |
+| [`ConnectScreen.tsx`](components/ConnectScreen.tsx) | Where you enter your key |
+| [`Wizard.tsx`](components/Wizard.tsx), [`FieldInput.tsx`](components/FieldInput.tsx) | The five steps, and each question |
+| [`ResultCards.tsx`](components/ResultCards.tsx) | Career cards and salary bars |
+| [`MappingLoader.tsx`](components/MappingLoader.tsx) | The compass shown while you wait |
+| [`AuroraBackground.tsx`](components/AuroraBackground.tsx), [`MountainArt.tsx`](components/MountainArt.tsx), [`IntroStars.tsx`](components/IntroStars.tsx) | Background, artwork and the opening stars |
+| [`ThemeToggle.tsx`](components/ThemeToggle.tsx) | Light and dark switch |
+| [`next.config.ts`](next.config.ts) | Security headers |
+| [`mountains.png`](public/mountains.png) | The artwork, tinted by the theme |
+| [`GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md) | A map of the code |
 
 ## Roadmap
 
@@ -178,24 +216,6 @@ Under the hood (`lib/openrouter.ts`):
 - Every input has a label, each screen has one `h1`, and the progress route and option groups are exposed to screen readers.
 - `prefers-reduced-motion` turns off the aurora drift, the compass spin, the step slides and the artwork fade.
 - The aurora, route and artwork are decorative and hidden from assistive technology, apart from a text description of the artwork.
-
-</details>
-
-<details>
-<summary><b>Project structure</b></summary>
-
-| Path | Purpose |
-| --- | --- |
-| `app/page.tsx` | App state and phases: connect, wizard, loading, results |
-| `app/globals.css` | Theme tokens for light and dark mode (colours, aurora strength, artwork colour) |
-| `app/layout.tsx` | Fonts and page metadata |
-| `next.config.ts` | Security headers and the Content-Security-Policy (production only) |
-| `components/` | `ConnectScreen`, `Wizard` (route stepper), `FieldInput`, `MappingLoader` (compass), `ResultCards`, `AuroraBackground`, `MountainArt` (artwork and intro splash), `IntroStars` (the converging-stars canvas), `ThemeToggle`, shared `ui.module.css` |
-| `lib/questions.ts` | The five steps with their 50-option lists, and how answers become the model prompt |
-| `lib/intro.ts` | The length of the opening animation and of the hand-off into the home page (the numbers that drive the whole sequence) |
-| `lib/openrouter.ts` | OpenRouter client: free-model filter, recommendation request, JSON parsing, retry, rate-limit handling |
-| `public/mountains.png` | The mountains-and-stars artwork as a high-resolution transparent mask (the colour comes from the theme) |
-| `graphify-out/` | Generated knowledge graph of this codebase (see below) |
 
 </details>
 
