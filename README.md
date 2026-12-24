@@ -222,7 +222,7 @@ Under the hood (`lib/openrouter.ts`):
 <details>
 <summary><b>Deployment</b></summary>
 
-The app is fully client-side, so it deploys as a standard Next.js project with no environment variables. It is hosted on Vercel at https://careermap-pearl.vercel.app, and every push to `main` redeploys automatically. To host your own copy, import the GitHub repo on Vercel and accept the defaults.
+The app is fully client-side, so it deploys as a standard Next.js project with no environment variables. It is hosted on Vercel at https://careermap-pearl.vercel.app, and every push to `main` redeploys automatically.
 
 </details>
 
@@ -232,6 +232,11 @@ The app is fully client-side, so it deploys as a standard Next.js project with n
 `graphify-out/` contains a knowledge graph of this repository generated with [graphify](https://github.com/safishamsi/graphify): `GRAPH_REPORT.md` (plain-language summary), `graph.json` (queryable graph). Regenerate it after big changes with `/graphify . --update`.
 
 </details>
+
+## License
+
+**All rights reserved.** You're welcome to read the code, but you may not copy, reuse, modify or deploy it without written
+permission. See [LICENSE](LICENSE).
 
 ---
 
